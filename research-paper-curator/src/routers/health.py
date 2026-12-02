@@ -34,7 +34,6 @@ def health_check() -> dict:
     """Endpoint to check the health of the database and OpenSearch connections."""
     db_status = check_database()
     os_status = check_opensearch()
-    print(f"Health Check - Database: {db_status}, OpenSearch: {os_status}")
     return {
         "database": db_status,
         "opensearch": os_status,
