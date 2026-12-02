@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-from sqlalchemy import Text
+from sqlalchemy import text
 
 from src.db.database import engine
 from src.services.opensearch.client import make_opensearch_client
@@ -9,7 +9,7 @@ router = APIRouter()
 def check_database() -> str:
     try:
         with engine.connect() as connection:
-            result = connection.execute("SELECT 1")
+            result = connection.execute(text("SELECT 1"))
             if result.scalar() == 1:
                 return "Database connection is healthy."
             else:
@@ -34,6 +34,7 @@ def health_check() -> dict:
     """Endpoint to check the health of the database and OpenSearch connections."""
     db_status = check_database()
     os_status = check_opensearch()
+    print(f"Health Check - Database: {db_status}, OpenSearch: {os_status}")
     return {
         "database": db_status,
         "opensearch": os_status,
