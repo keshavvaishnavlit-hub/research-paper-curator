@@ -7,7 +7,7 @@ from src.db.database import Base
 
 class Paper(Base):
     """SQLAlchemy ORM model representing a research paper."""
-    __table_name_ = "papers"
+    __tablename__ = "papers"
 
     # Stable paper identifier and unique source identifier used for deduplication.
     id: Mapped[str] = mapped_column(primary_key=True, index=True)
